@@ -821,6 +821,7 @@ main { position: relative; }
 }
 
 .logo-rail img.is-sq { height: clamp(34px, 4.2vw, 50px); }
+.logo-rail img.is-big { height: clamp(40px, 5vw, 60px); }
 
 /* sticky makes its own stacking context - z 2 keeps the whole pin above the
    record (z 1) so the card can cover it, while empty areas reveal it */
@@ -1122,6 +1123,7 @@ main { position: relative; }
 }
 
 .wall img.is-sq { max-height: clamp(38px, 5vw, 62px); }
+.wall img.is-big { max-height: clamp(46px, 6vw, 74px); }
 .wall li:hover img { opacity: 1; filter: grayscale(0) contrast(1); mix-blend-mode: normal; }
 
 .wall-type {
@@ -1330,6 +1332,30 @@ main { position: relative; }
 
 .rec-head { position: relative; z-index: 2; margin-bottom: clamp(2rem, 5vh, 3.2rem); max-width: 62rem; }
 
+.rec-reach {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.6rem);
+  margin-top: clamp(1.4rem, 3vh, 2rem);
+  padding-top: clamp(1rem, 2.2vh, 1.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.rec-reach dt {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 0.45rem;
+}
+
+.rec-reach dd {
+  font-size: clamp(0.86rem, 1.1vw, 0.98rem);
+  line-height: 1.6;
+  color: var(--cream);
+}
+
 .rec-pin {
   position: relative;
   z-index: 2;
@@ -1481,7 +1507,6 @@ main { position: relative; }
   text-transform: uppercase;
 }
 
-.rec-year { font-size: 0.74rem; font-variant-numeric: tabular-nums; color: var(--fg-3); white-space: nowrap; }
 
 .rec-row.is-on { background: rgba(244, 236, 224, 0.05); }
 .rec-row.is-on button { padding-left: 0.7rem; }
@@ -1623,15 +1648,6 @@ a.cl-value:hover { color: var(--ember); border-bottom-color: var(--ember); }
   flex-wrap: wrap;
   gap: 0.8rem 1.5rem;
   padding: 0 0.4rem clamp(4.5rem, 9vh, 5.5rem);
-}
-
-.foot-urdu {
-  font-family: "Noto Nastaliq Urdu", "Geeza Pro", "Scheherazade New", serif;
-  direction: rtl;
-  font-size: 1.05rem;
-  line-height: 1.9;
-  color: var(--ember);
-  opacity: 0.9;
 }
 
 .foot-legal { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream-45); }
@@ -1812,8 +1828,6 @@ a.cl-value:hover { color: var(--ember); border-bottom-color: var(--ember); }
 .motion-on .wall-type { transition: none; }
 
 /* ── the record index as a running order ─────────────────────── */
-
-.rec-row button { grid-template-columns: 2.4rem minmax(0, 1fr) auto auto; }
 
 .rec-row { position: relative; }
 
@@ -2194,6 +2208,7 @@ body.on-night .note-fx { filter: drop-shadow(0 0 7px rgba(233, 161, 60, 0.4)); }
   .camp-films.n3 > :first-child { grid-column: 1 / -1; }
 
   .screen-credits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rec-reach { grid-template-columns: 1fr; }
 
   .rec-row button { grid-template-columns: 1.9rem minmax(0, 1fr) auto auto; }
 

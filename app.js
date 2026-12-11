@@ -72,15 +72,27 @@ const RELEASES = [
   {
     id: "r3sqyZ02NqU",
     title: "India Taiyar Hai",
-    year: "2025",
     sub: "Team India anthem · Global Encounters Festival",
     note: "An anthem written for Team India at the Global Encounters Festival.",
     thumb: "https://i.ytimg.com/vi/r3sqyZ02NqU/sddefault.jpg",
   },
   {
+    id: "EeBwycT7Qpw",
+    title: "Sonam Gupta Tu Hai Bewafa",
+    sub: "Official music video · 1.1M+ views",
+    note: "A playful pop single on the line half of India was quoting off a ten-rupee note.",
+    thumb: "https://i.ytimg.com/vi/EeBwycT7Qpw/maxresdefault.jpg",
+  },
+  {
+    id: "1-VXBnWAED4",
+    title: "Yaa Shah Rahim Mubarak",
+    sub: "ft. India Jamat · Deedar song · 1.1M+ views",
+    note: "A Deedar song, recorded with the India Jamat singing as one.",
+    thumb: "https://i.ytimg.com/vi/1-VXBnWAED4/maxresdefault.jpg",
+  },
+  {
     id: "FhfhFYd-08s",
     title: "99 Names of ALLAH",
-    year: "2025",
     sub: "Asma Ul Husna · 2.6M+ views",
     note: "The Asma Ul Husna, sung name by name. His most-watched recording so far.",
     thumb: "https://i.ytimg.com/vi/FhfhFYd-08s/maxresdefault.jpg",
@@ -88,7 +100,6 @@ const RELEASES = [
   {
     id: "ZlKAAOCDEB8",
     title: "Navroz Mubarak",
-    year: "2024",
     sub: "ft. Zaheed Damani · 100 artists · 14 countries",
     note: "One song, a hundred voices, fourteen countries. A Navroz greeting that went right around the globe.",
     thumb: "https://i.ytimg.com/vi/ZlKAAOCDEB8/maxresdefault.jpg",
@@ -96,7 +107,6 @@ const RELEASES = [
   {
     id: "AeqZuH_HOeY",
     title: "Allahumma Salli Ala",
-    year: "2022",
     sub: "Salwaat · Durood · 1.6M+ views",
     note: "A salwaat in praise of the Prophet ﷺ, sung in layered harmony.",
     thumb: "https://i.ytimg.com/vi/AeqZuH_HOeY/maxresdefault.jpg",
@@ -104,7 +114,6 @@ const RELEASES = [
   {
     id: "9W8GifKS438",
     title: "Mubarak Ho Salgirah",
-    year: "2024",
     sub: "ft. United States Jamat · 1.4M+ views",
     note: "A Salgirah offering, recorded with the United States Jamat singing as one.",
     thumb: "https://i.ytimg.com/vi/9W8GifKS438/hqdefault.jpg",
@@ -112,7 +121,6 @@ const RELEASES = [
   {
     id: "CjRNp_gMOhg",
     title: "SubhanALLAH Wa Bihamdihi",
-    year: "2023",
     sub: "ft. Canadian artists · 1.3M+ views",
     note: "A tasbih recorded with artists from across Canada.",
     thumb: "https://i.ytimg.com/vi/CjRNp_gMOhg/hqdefault.jpg",
@@ -120,7 +128,6 @@ const RELEASES = [
   {
     id: "fTu-x3Of1m4",
     title: "HasbunALLAH",
-    year: "2019",
     sub: "The breakout devotional",
     note: "“ALLAH is sufficient for us.” The release that first took his voice beyond the mehfil.",
     thumb: "https://i.ytimg.com/vi/fTu-x3Of1m4/maxresdefault.jpg",
@@ -167,6 +174,9 @@ const BRANDS = [
   ["Oman Cricket", "oman-cricket.png"],
   ["Sweet Dreams", "sweet-dreams.png"],
 ];
+
+/* the cricket crests read small next to wordmarks */
+const BIG_LOGOS = new Set(["rcb.png", "kkr.png"]);
 
 const RAIL_LOGOS = [
   "spotify.png", "hotstar.png", "nutella.png", "snickers.png", "crocs.png",
@@ -288,6 +298,7 @@ function fitLogo(img) {
     img.decoding = "async";
     img.alt = "";
     img.setAttribute("aria-hidden", "true");
+    if (BIG_LOGOS.has(file)) img.classList.add("is-big");
     defer(img, `assets/brands/${file}?v=2`);
     track.appendChild(img);
   });
@@ -305,6 +316,7 @@ function fitLogo(img) {
       const img = document.createElement("img");
       img.decoding = "async";
       img.alt = name;
+      if (BIG_LOGOS.has(file)) img.classList.add("is-big");
       defer(img, `assets/brands/${file}?v=2`);
       li.appendChild(img);
     } else {
@@ -317,7 +329,7 @@ function fitLogo(img) {
   });
   const more = document.createElement("li");
   more.className = "wall-more";
-  more.innerHTML = `<span>&amp; sixty more<small>250+ projects</small></span>`;
+  more.innerHTML = `<span>250+<small>projects</small></span>`;
   frag.appendChild(more);
   wall.appendChild(frag);
 }
@@ -445,7 +457,6 @@ function filmFacade(f, brand) {
         `<span class="rec-n">${String(i + 1).padStart(2, "0")}</span>` +
         `<span class="rec-name"></span>` +
         `<span class="rec-eq" aria-hidden="true"><i></i><i></i><i></i></span>` +
-        `<span class="rec-year">${r.year}</span>` +
       `</button>`;
     const name = li.querySelector(".rec-name");
     name.textContent = r.title;
@@ -453,7 +464,10 @@ function filmFacade(f, brand) {
     sub.className = "rec-sub";
     sub.textContent = r.sub;
     name.appendChild(sub);
-    li.querySelector("button").addEventListener("click", () => selectRelease(i, true));
+    li.querySelector("button").addEventListener("click", () => {
+      selectRelease(i, true);
+      revealPlayer();
+    });
     frag.appendChild(li);
   });
   recIndex.appendChild(frag);
@@ -492,6 +506,13 @@ function selectRelease(i, fromClick) {
   document.dispatchEvent(new CustomEvent("jat:release", { detail: i }));
 
   if (fromClick) playRelease();
+}
+
+/* on a phone the player sits above the list - bring it to the tap */
+function revealPlayer() {
+  const r = recMedia.getBoundingClientRect();
+  if (r.top >= 0 && r.bottom <= innerHeight) return;
+  recMedia.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
 }
 
 function playRelease() {
@@ -926,7 +947,7 @@ for (const b of railButtons) {
 
 document.querySelectorAll(
   ".act-eyebrow, .act-title, .act-lede, .wall, .contact-body, .hero-shot, .hero-figures," +
-  ".screen-title, .screen-media, .screen-credits, .screen-note"
+  ".screen-title, .screen-media, .screen-credits, .screen-note, .rec-reach"
 ).forEach((el) => el.classList.add("rv"));
 
 const io = new IntersectionObserver((entries) => {
