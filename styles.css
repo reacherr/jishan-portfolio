@@ -609,12 +609,11 @@ main { position: relative; }
 }
 
 .hero-name {
-  font-family: var(--ff-display);
+  font-family: "League Spartan", var(--ff-display);
   font-weight: 800;
-  font-variation-settings: "wdth" 88, "opsz" 96;
   font-size: clamp(3rem, 9.4vw, 8.4rem);
   line-height: 0.845;
-  letter-spacing: -0.042em;
+  letter-spacing: -0.03em;
 }
 
 /* the masked reveal clips the line box - pad it back out for descenders */
@@ -634,8 +633,6 @@ main { position: relative; }
 }
 
 @keyframes hn-rise { to { transform: none; } }
-
-.hn-last { color: var(--flame-hot); }
 
 /* his name in Devanagari, set as display type rather than a caption */
 .hero-deva {
@@ -1734,7 +1731,6 @@ a.cl-value:hover { color: var(--ember); border-bottom-color: var(--ember); }
 }
 
 .hero-name { --hn-base: var(--cream); }
-.hn-last { --hn-base: var(--flame-hot); }
 
 /* the entrance masks each line - once it has played the clip has to go,
    or a letter can never lift out of its own line box */
