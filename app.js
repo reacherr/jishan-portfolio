@@ -331,7 +331,7 @@ function fitLogo(img) {
   more.className = "wall-more";
   more.innerHTML = `<span>250+<small>projects</small></span>`;
   frag.appendChild(more);
-  wall.appendChild(frag);
+  wall.replaceChildren(frag);
 }
 
 /* ── playback state (drives the equaliser ring) ──────────────── */
@@ -470,7 +470,7 @@ function filmFacade(f, brand) {
     });
     frag.appendChild(li);
   });
-  recIndex.appendChild(frag);
+  recIndex.replaceChildren(frag);
 }
 
 const recRows = [...recIndex.querySelectorAll(".rec-row")];

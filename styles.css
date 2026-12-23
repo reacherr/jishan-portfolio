@@ -1296,6 +1296,17 @@ main { position: relative; }
   line-height: 1.65;
 }
 
+.screen-press {
+  display: table;
+  margin-top: 1rem;
+  color: var(--ember);
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+}
+
+.screen-press i { font-style: normal; }
+.screen-press:hover { color: var(--cream); }
+
 .sn-mark {
   position: absolute;
   left: 0;
